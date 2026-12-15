@@ -1,23 +1,7 @@
 import Image from "next/image";
 
-const CLASSES = [
-  "AnnualCrop", "Forest", "HerbaceousVegetation", "Highway", "Industrial",
-  "Pasture", "PermanentCrop", "Residential", "River", "SeaLake",
-] as const;
-
-// Source: research/results/rgb_test_metrics.json, multispectral_test_metrics.json
-// (Colab T4 run, 2026-09-17). Supersedes the 2026-09-16 run for reporting purposes;
-// both are kept in research/research_log.md.
-const RUN = {
-  rgb: {
-    testAcc: 0.9496, precision: 0.9498, recall: 0.9496, f1: 0.9495, bestVal: 0.9427,
-    f1ByClass: [0.9505, 0.9724, 0.9349, 0.9077, 0.9697, 0.9223, 0.9354, 0.9812, 0.9138, 0.9919],
-  },
-  ms: {
-    testAcc: 0.8812, precision: 0.8811, recall: 0.8812, f1: 0.8787, bestVal: 0.88,
-    f1ByClass: [0.8776, 0.9121, 0.8337, 0.8122, 0.9117, 0.8544, 0.7489, 0.9014, 0.9249, 0.9862],
-  },
-};
+import { EUROSAT_CLASSES as CLASSES } from "@/lib/classes";
+import { RUN } from "@/lib/results";
 
 const pct = (v: number) => `${(v * 100).toFixed(2)}%`;
 
