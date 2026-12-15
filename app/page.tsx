@@ -23,13 +23,13 @@ export default function HomePage() {
           <div className="flex flex-wrap gap-4 pt-2">
             <Link
               href="/dataset-library"
-              className="rounded-md bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-brand-600 transition-colors"
+              className="rounded-lg bg-ink px-5 py-3 text-sm font-medium text-paper hover:opacity-90 transition-opacity"
             >
               Explore the Dataset Library
             </Link>
             <Link
               href="/results"
-              className="rounded-md border border-ink/30 px-5 py-3 text-sm font-medium text-ink hover:border-brand-600 hover:text-brand-600 transition-colors"
+              className="rounded-lg border border-ink/25 px-5 py-3 text-sm font-medium text-ink hover:border-brand-600 hover:text-brand-600 transition-colors"
             >
               See the results &rarr;
             </Link>
@@ -49,14 +49,14 @@ export default function HomePage() {
       </div>
 
       <section className="grid gap-6 sm:grid-cols-2">
-        <div className="rounded-lg border border-ink/10 bg-white/40 p-6 space-y-2">
+        <div className="rounded-lg border border-ink/10 bg-panel p-6 space-y-2">
           <h2 className="font-mono text-xs text-brand-600 uppercase tracking-wide">Main question</h2>
           <p className="text-ink/90 leading-relaxed">
             How effectively can transfer learning using Sentinel-2 satellite imagery classify
             land-cover types, and can these classifications identify potential land-cover changes?
           </p>
         </div>
-        <div className="rounded-lg border border-ink/10 bg-white/40 p-6 space-y-2">
+        <div className="rounded-lg border border-ink/10 bg-panel p-6 space-y-2">
           <h2 className="font-mono text-xs text-brand-600 uppercase tracking-wide">Secondary question</h2>
           <p className="text-ink/90 leading-relaxed">
             Does multispectral Sentinel-2 imagery improve land-cover classification performance
@@ -83,11 +83,11 @@ export default function HomePage() {
           <Link
             key={c.href}
             href={c.href}
-            className="rounded-lg border border-ink/10 bg-white/40 p-6 hover:border-brand-600 transition-colors space-y-3"
+            className="rounded-lg border border-ink/10 bg-panel p-6 hover:border-brand-600 transition-colors space-y-3"
           >
             <p className="font-mono text-[11px] text-clay tracking-wide">{c.tag}</p>
             <h3 className="text-xl font-semibold text-ink">{c.title}</h3>
-            <p className="text-sm text-ink/60">{c.body}</p>
+            <p className="text-sm text-ink/70">{c.body}</p>
             <p className="text-sm font-medium text-brand-600">Open &rarr;</p>
           </Link>
         ))}

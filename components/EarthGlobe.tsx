@@ -64,11 +64,11 @@ export default function EarthGlobe() {
     const glow = new THREE.Mesh(
       new THREE.SphereGeometry(1.62, 48, 48),
       new THREE.MeshBasicMaterial({
-        color: 0x3fae7c,
+        color: 0x56b4e9,
         transparent: true,
-        opacity: 0.18,
+        opacity: 0.1,
         side: THREE.BackSide,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending,
       })
     );
     group.add(glow);

@@ -19,12 +19,12 @@ export default function ModelDemoPage() {
             <span className="font-mono text-brand-600">{String(i + 1).padStart(2, "0")}</span>
             <div>
               <h2 className="font-medium">{s.title}</h2>
-              <p className="text-sm text-ink/65">{s.body}</p>
+              <p className="text-sm text-ink/70">{s.body}</p>
             </div>
           </li>
         ))}
       </ol>
-      <p className="text-sm text-ink/55">
+      <p className="text-sm text-ink/70">
         Try it live in the <a href="/dataset-library" className="text-brand-600 underline">Dataset Library</a>.
       </p>
     </div>
