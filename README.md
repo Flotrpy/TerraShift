@@ -61,6 +61,36 @@ npm install
 npm run dev
 ```
 
+The Model Demo page calls the inference backend at `NEXT_PUBLIC_INFERENCE_API_URL` (for example
+`http://localhost:8000` when running `uvicorn` locally).
+
+## Results
+
+Numbers from the Colab T4 run of 2026-09-17 (70/15/15 split, seed 42, 4,050 test images), read from
+`research/results/` by the Results page:
+
+| Model | Test accuracy | Weighted F1 | Best validation accuracy |
+|---|---|---|---|
+| RGB ResNet50, frozen backbone | 94.96% | 94.95% | 94.27% |
+| 13-band ResNet50, adapted first layer | 88.12% | 87.87% | 88.00% |
+
+This is one run per model with no error bars, and only the classification layer (and the 13-band first
+layer) was trained, so it does not show that RGB is better than multispectral in general. The
+2026-09-16 run (94.79% and 87.06%) is kept in `research/results/run_2026-09-16_colab_t4.json`.
+
+## Checks
+
+```
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+`npm test` checks that the class order is the same in the site, the inference service and the training
+code, that every Dataset Library image exists, and that the Results page numbers come from the metrics files.
+
 ## Status
 
-Early scaffold — see `research/research_log.md` for progress notes.
+The site, inference service and both baseline experiments exist. The model-demo page needs the inference
+backend running (see above); `research/research_log.md` has the progress notes.
