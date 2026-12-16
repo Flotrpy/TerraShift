@@ -32,7 +32,7 @@ export default function InferenceProgress({ startedAt }: { startedAt: number }) 
           style={{ width: `${pct}%` }}
         />
       </div>
-      <p className="text-sm text-ink/60">{message}</p>
+      <p className="text-sm text-ink/70">{message}</p>
     </div>
   );
 }

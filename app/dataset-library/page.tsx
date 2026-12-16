@@ -56,7 +56,7 @@ export default function DatasetLibraryPage() {
           Browse sample EuroSAT patches by class, then send one to the real TerraShift model and
           compare its prediction against the true label.
         </p>
-        <p className="text-xs text-ink/50">
+        <p className="text-xs text-ink/70">
           A curated sample (4 images per class) from the actual EuroSAT dataset -- these are real
           Sentinel-2 patches at their native 64&times;64 resolution, not illustrations.
         </p>
@@ -66,7 +66,7 @@ export default function DatasetLibraryPage() {
         <button
           onClick={() => setActiveClass(null)}
           className={`rounded-full px-3 py-1 text-sm border ${
-            activeClass === null ? "border-brand-600 text-brand-600" : "border-ink/15 text-ink/65"
+            activeClass === null ? "border-brand-600 bg-brand-600/10 text-brand-600" : "border-ink/15 text-ink/70"
           }`}
         >
           All classes
@@ -76,7 +76,7 @@ export default function DatasetLibraryPage() {
             key={c}
             onClick={() => setActiveClass(c)}
             className={`rounded-full px-3 py-1 text-sm border ${
-              activeClass === c ? "border-brand-600 text-brand-600" : "border-ink/15 text-ink/65"
+              activeClass === c ? "border-brand-600 bg-brand-600/10 text-brand-600" : "border-ink/15 text-ink/70"
             }`}
           >
             {c}
@@ -100,7 +100,7 @@ export default function DatasetLibraryPage() {
               alt={img.trueClass}
               className="aspect-square w-full [image-rendering:pixelated]"
             />
-            <span className="absolute inset-x-0 bottom-0 truncate bg-ink/70 px-1 py-0.5 text-[9px] text-paper opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="absolute inset-x-0 bottom-0 truncate bg-ink/70 px-1 py-0.5 text-[10px] text-paper opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
               {img.trueClass}
             </span>
           </button>
@@ -130,7 +130,7 @@ export default function DatasetLibraryPage() {
             </div>
           </div>
           {loading && startedAt && <InferenceProgress startedAt={startedAt} />}
-          {error && <p className="text-ink/65 text-sm">{error}</p>}
+          {error && <p className="text-ink/70 text-sm">{error}</p>}
           {result && (
             <div className="space-y-2 text-sm">
               <p>
@@ -144,7 +144,7 @@ export default function DatasetLibraryPage() {
                 </span>{" "}
                 ({(result.confidence * 100).toFixed(1)}% confidence)
               </p>
-              <ul className="grid grid-cols-2 gap-x-6 gap-y-1 text-ink/65">
+              <ul className="grid grid-cols-2 gap-x-6 gap-y-1 text-ink/70">
                 {Object.entries(result.probabilities).map(([cls, p]) => (
                   <li key={cls} className="flex justify-between">
                     <span>{cls}</span>
